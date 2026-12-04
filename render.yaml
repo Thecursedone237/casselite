@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: casse-site
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    # --- Pour garder le classement entre les redémarrages (plan payant) ---
+    # Décommente ces lignes et change plan: free en plan: starter
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # envVars:
+    #   - key: CASSE_DB
+    #     value: /data/casse.db
